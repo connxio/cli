@@ -195,7 +195,6 @@ describe("MCP tool registration wires tools to ConnxioClient HTTP routes", () =>
 
         "create_environment_variable",
         "create_integration",
-        "create_integration_no_validation",
         "create_security_config",
         "delete_code_component",
         "delete_environment_variable",
@@ -246,15 +245,6 @@ describe("MCP tool registration wires tools to ConnxioClient HTTP routes", () =>
     });
     expectSuccess(result);
     expectCall(calls[0], "POST", "/v2/integrations", { foo: 1 });
-  });
-
-  it("create_integration_no_validation -> POST /v2/integrations/novalidation", async () => {
-    const { calls } = installFetch(() => makeResponse({ ok: true }));
-    await invoke("create_integration_no_validation", {
-      contextId: "ctx-1",
-      integration: { foo: 2 },
-    });
-    expectCall(calls[0], "POST", "/v2/integrations/novalidation", { foo: 2 });
   });
 
   it("update_integration -> PUT /v2/integrations/<id>", async () => {
@@ -408,13 +398,6 @@ describe("v3 management tools", () => {
       { integration: { isActionBased: true } },
       "POST",
       "/v3/integrations",
-      { isActionBased: true },
-    ],
-    [
-      "create_integration_no_validation",
-      { integration: { isActionBased: true } },
-      "POST",
-      "/v3/integrations/novalidation",
       { isActionBased: true },
     ],
     [
@@ -962,7 +945,6 @@ describe("integration archived request field", () => {
       const { calls } = installFetch(() => makeResponse({}));
       for (const tool of [
         "create_integration",
-        "create_integration_no_validation",
         "update_integration",
       ]) {
         for (const archived of [false, true]) {

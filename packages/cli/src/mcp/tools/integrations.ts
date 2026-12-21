@@ -83,25 +83,6 @@ export function registerIntegrationTools(server: McpServer): void {
   );
 
   server.registerTool(
-    "create_integration_no_validation",
-    {
-      description:
-        "Create or upsert an integration without validation (v3 skips graph validation and disables invalid integrations). Use v3 for action-based integrations with triggers/actions (isActionBased is computed). Requires contextId.",
-      inputSchema: {
-        contextId: contextIdSchema,
-        apiVersion: apiVersionSchema,
-        integration: integrationWriteSchema,
-      },
-    },
-    async ({ contextId, integration, apiVersion = "v2" }) =>
-      withToolErrors(async () => ({
-        result: await (
-          await getClient(contextId)
-        ).post(`/${apiVersion}/integrations/novalidation`, { body: integration }),
-      })),
-  );
-
-  server.registerTool(
     "update_integration",
     {
       description: "Update an existing Connxio integration by id. Requires contextId.",
