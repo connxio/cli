@@ -236,7 +236,6 @@ Integration tools:
 - `list_integrations`
 - `get_integration`
 - `create_integration`
-- `create_integration_no_validation`
 - `update_integration`
 - `delete_integration`
 
